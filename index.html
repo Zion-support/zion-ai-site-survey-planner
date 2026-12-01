@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zion AI Site Survey Planner — deployment readiness packs for field engineering</title>
-<meta name="description" content="AI-generated pre-visit checklists, site access documentation and readiness packs for server and data-center field deployments. Part of the Zion Tech Group AI apps network.">
+<meta name="description" content="A free pre-visit checklist for server and data-center work. Review site access, replacement parts, approvals and handoff evidence. Part of the Zion Tech Group AI apps network.">
 <style>
   :root{--bg:#0b0f1a;--card:#121828;--acc:#a479e2;--acc2:#16a765;--txt:#e8ecf4;--mut:#9aa5bd}
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
@@ -18,7 +18,7 @@
   .cta.alt{background:transparent;border:2px solid var(--acc);color:var(--acc);margin-left:12px}
   section{max-width:1100px;margin:0 auto;padding:56px 24px}
   h2{font-size:28px;margin-bottom:28px;text-align:center}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
   .card{background:var(--card);border:1px solid #1f2a44;border-radius:12px;padding:26px}
   .card h3{color:var(--acc);margin-bottom:10px;font-size:18px}
   .card p{color:var(--mut);font-size:14.5px}
@@ -26,26 +26,55 @@
   .net a{color:#4a86e8;text-decoration:none}
   .net a:hover{text-decoration:underline}
   footer{text-align:center;padding:32px;color:var(--mut);font-size:13px;border-top:1px solid #1f2a44}
+  .checklist{max-width:800px}
+  .checklist h2{text-align:left;margin-bottom:12px}
+  .checklist p{margin-bottom:18px;color:var(--mut)}
+  .checklist fieldset{border:1px solid #43516a;border-radius:12px;margin:20px 0;padding:8px 18px 14px}
+  .checklist legend{padding:0 8px;font-weight:700}
+  .checklist label{display:flex;align-items:baseline;gap:12px;padding:8px 0}
+  .checklist input{flex:none;accent-color:var(--acc)}
+  .checklist a{color:#94bcff}
+  :focus-visible{outline:3px solid #94bcff;outline-offset:4px}
+  @media print{
+    body,header{background:white;color:black}
+    header{padding:12px 0}
+    header .badge,header .cta,.net,footer{display:none}
+    section.checklist{padding:12px 0}
+    header .sub,.checklist p,.checklist a,h1 span{color:#222}
+    fieldset{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="badge">Zion AI Apps Network</div>
   <h1>Site Survey <span>Planner</span></h1>
-  <p class="sub">The difference between a smooth server deployment and a failed visit is the prep. Planner generates complete readiness packs — access docs, rack & power checks, BOM verification — before your engineer ever leaves.</p>
+  <p class="sub">Prepare a server or storage visit. Compare the work order with the equipment on site, record what is missing, and agree on the evidence the client will receive.</p>
   <a class="cta" href="https://ziontechgroup.com/discovery/">Start Free Discovery</a>
   <a class="cta alt" href="https://ziontechgroup.com/en/plans/">See Plans</a>
 </header>
-<section>
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="card"><h3>📋 Readiness Packs</h3><p>Per-site packs: engineer details, arrival windows, site access forms, insurance certificates and client contacts — assembled automatically.</p></div>
-    <div class="card"><h3>🔌 Rack & Power Checks</h3><p>Validates power feeds, rack space, cooling and cabling requirements against the hardware being deployed.</p></div>
-    <div class="card"><h3>🧾 BOM Verification</h3><p>Cross-checks the shipment against the bill of materials so nothing is missing on site day.</p></div>
-    <div class="card"><h3>🗓️ Multi-Site Rollouts</h3><p>Coordinates sequences of visits — different sites, different engineers, one plan. Pairs with <a href="https://ziontechgroup.com/zion-ai-field-dispatch/" style="color:#4a86e8">AI Field Dispatch</a>.</p></div>
-    <div class="card"><h3>🌎 USA · Canada · LATAM</h3><p>Templates tuned for data-center access norms across North and South America.</p></div>
-    <div class="card"><h3>🤝 Client Portal Handoff</h3><p>Shares a clean readiness summary with the client via <a href="https://ziontechgroup.com/zion-portal/" style="color:#4a86e8">Zion Portal</a>.</p></div>
-  </div>
+<main>
+<section class="checklist" aria-labelledby="visit-checklist">
+  <h2 id="visit-checklist">Replacement-part visit checklist</h2>
+  <p>For a failed drive, a courier’s estimated arrival is only the first milestone. Ask the receiving contact to verify the part before agreeing on a service window. Tick each item when its evidence is in the ticket. Print the page to keep a working copy.</p>
+  <fieldset>
+    <legend>Part and access</legend>
+    <label><input type="checkbox">The receiving contact has confirmed delivery and matched the part number to the work order.</label>
+    <label><input type="checkbox">The site contact has confirmed access, the visit window and its time zone.</label>
+    <label><input type="checkbox">The engineer and remote support team have the affected asset, slot identifier and approved scope.</label>
+  </fieldset>
+  <fieldset>
+    <legend>Authorization before dispatch</legend>
+    <label><input type="checkbox">The client has accepted the scope and price in writing.</label>
+    <label><input type="checkbox">The corresponding purchase order has been validated.</label>
+    <label><input type="checkbox">Zion operations has issued its written release for this visit.</label>
+  </fieldset>
+  <fieldset>
+    <legend>Closure and handoff</legend>
+    <label><input type="checkbox">The completion report records the asset, the work performed and the result confirmed by remote support.</label>
+    <label><input type="checkbox">The report names the owner of each outstanding item, including the return of the removed part when required.</label>
+  </fieldset>
+  <p>These checks stay in your browser. Keep approvals and the final report in the service ticket. The <a href="https://ziontechgroup.com/apps/field-service-evidence-guide.html">Field Service Evidence Guide</a> can help the team agree on the evidence before the visit.</p>
 </section>
 <section class="net">
   <h2>Part of the Zion AI Apps Network</h2>
@@ -58,6 +87,7 @@
     <div class="card"><h3><a href="https://ziontechgroup.com/discovery/">Free Online Discovery</a></h3><p>Answer a free online questionnaire to get recommendations for your field operations and request a copy by email.</p></div>
   </div>
 </section>
+</main>
 <footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/privacy/" style="color:var(--mut)">Privacy</a> · <a href="https://ziontechgroup.com/discovery/" style="color:var(--mut)">Free Online Discovery</a> · Built on GitHub Pages</footer>
 </body>
 </html>
