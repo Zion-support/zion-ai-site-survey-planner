@@ -1,0 +1,73 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const data=require('../scripts/locales.json');
+const base='https://ziontechgroup.com/zion-ai-site-survey-planner/';
+const network='https://ziontechgroup.com/zion-app-network/';
+const suffix=x=>x.route?'index-'+x.route+'.html':'';
+const files=Object.fromEntries(Object.values(data).map(l=>{const name=suffix(l)||'index.html';return [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')];}));
+async function check(){
+ const browser=await chromium.launch();
+ try{
+  for(const width of [390,1366]) for(const [lang,l] of Object.entries(data)){
+   const guide=network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work';
+   const directory=network+'directory-'+l.directory+'.html';
+   const url=base+suffix(l);
+   const page=await browser.newPage({viewport:{width,height:768}});
+   await page.route('**/*',r=>{
+    const u=r.request().url();
+    if(u.startsWith(base)){
+     const file=files[u.slice(base.length)||'index.html'];
+     if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
+    }
+    if(u===guide.split('#')[0]||u===directory)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
+    return r.abort();
+   });
+   assert.equal((await page.goto(url+'#visit-checklist')).status(),200);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
+   assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+   const labels=await page.locator('.checklist label').allTextContents();
+   assert.deepEqual(labels,Array.from({length:8},(_,i)=>l.copy['c'+(i+1)]));
+   assert.deepEqual(await page.locator('fieldset legend').allTextContents(),[l.copy.group1,l.copy.group2,l.copy.group3]);
+   assert.equal(await page.locator('form, script, textarea, select, input:not([type=checkbox])').count(),0);
+   assert.equal(await page.evaluate(()=> document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
+   assert.equal(await page.locator('header .cta').nth(0).getAttribute('href'),'https://ziontechgroup.com/discovery/');
+   assert.equal(await page.locator('header .cta').nth(1).getAttribute('href'),'https://ziontechgroup.com/en/plans/');
+   await page.waitForFunction(()=>document.activeElement?.id==='visit-checklist',undefined,{timeout:5000});
+   for(const [i,box] of (await page.getByRole('checkbox').all()).entries()){
+    assert.equal(await box.isChecked(),false);
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('input:focus').count(),1);
+    assert.equal(await page.locator('input:focus').evaluate(e=>[...e.ownerDocument.querySelectorAll('input')].indexOf(e)),i);
+    await page.keyboard.press('Space');
+    assert.equal(await box.isChecked(),true);
+    await page.keyboard.press('Space');
+    assert.equal(await box.isChecked(),false);
+   }
+   await page.emulateMedia({media:'print'});
+   assert.equal(await page.locator('.languages').isVisible(),false);
+   assert.equal(await page.locator('.checklist').isVisible(),true);
+   await page.emulateMedia({media:'screen'});
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('href'),guide);
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('href'),directory);
+   await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   await page.locator('#localized-evidence').press('Enter');
+   await page.waitForURL(guide);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   for(const [locale,v] of Object.entries(data)){
+    assert.equal(await page.locator('nav [hreflang="'+locale+'"]').evaluate(e=>e.href),base+suffix(v));
+    assert.equal(await page.locator('link[rel=alternate][hreflang="'+locale+'"]').getAttribute('href'),base+suffix(v));
+   }
+   console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links OK');
+   await page.close();
+  }
+ }finally{await browser.close();}
+}
+check().catch(e=>{console.error(e);process.exitCode=1;});

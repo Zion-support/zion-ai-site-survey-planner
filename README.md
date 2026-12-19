@@ -16,3 +16,6 @@ Zion AI Site Survey Planner — pre-visit checklists, site access docs and deplo
 🗂️ [Master directory — Zion App Network](https://github.com/Zion-support/zion-app-network) · Live hub: https://ziontechgroup.com/zion-app-network/ · Apps hub: https://ziontechgroup.com/zion-apps-hub/
 
 © 2026 Zion Tech Group · https://ziontechgroup.com
+## Pre-visit replacement checklist
+
+The original browser checklist is available natively in EN, PT-BR, ES, FR and DE through the language navigation. The eight checks and their order are the same. Checkboxes do not submit, store, or synchronize data; print a working copy and keep approvals in the service ticket. The guide and directory links open in the corresponding locale. Regenerate via `node scripts/build.mjs`; run `node scripts/build.mjs --check` to check sync. Hosted Chromium exercises the five languages at 390 and 1366 px against local link fixtures.

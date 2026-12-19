@@ -3,12 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zion AI Site Survey Planner — deployment readiness packs for field engineering</title>
-<meta name="description" content="A free pre-visit checklist for server and data-center work. Review site access, replacement parts, approvals and handoff evidence. Part of the Zion Tech Group AI apps network.">
+<title>Site Survey Planner | Zion Tech Group</title>
+<meta name="description" content="Prepare a server or storage visit. Compare the work order with the equipment on site, record what is missing, and agree on the evidence the client will receive.">
+<link rel="canonical" href="https://ziontechgroup.com/zion-ai-site-survey-planner/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/zion-ai-site-survey-planner/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/zion-ai-site-survey-planner/index-pt-br.html">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/zion-ai-site-survey-planner/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/zion-ai-site-survey-planner/index-fr.html">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/zion-ai-site-survey-planner/index-de.html">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/zion-ai-site-survey-planner/">
 <style>
   :root{--bg:#0b0f1a;--card:#121828;--acc:#a479e2;--acc2:#16a765;--txt:#e8ecf4;--mut:#9aa5bd}
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-  body{background:var(--bg);color:var(--txt);line-height:1.6}
+  body{background:var(--bg);color:var(--txt);line-height:1.6;overflow-wrap:anywhere}
   header{padding:64px 24px 48px;text-align:center;background:linear-gradient(160deg,#0b0f1a,#241a3a)}
   .badge{display:inline-block;background:var(--acc);color:#fff;font-size:12px;letter-spacing:2px;padding:6px 16px;border-radius:20px;text-transform:uppercase;margin-bottom:20px}
   h1{font-size:42px;max-width:820px;margin:0 auto 16px}
@@ -35,10 +42,11 @@
   .checklist input{flex:none;accent-color:var(--acc)}
   .checklist a{color:#94bcff}
   :focus-visible{outline:3px solid #94bcff;outline-offset:4px}
+  .languages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:20px}.languages a{color:#bcd6ff;padding:6px 0}.languages a[aria-current]{font-weight:700}
   @media print{
     body,header{background:white;color:black}
     header{padding:12px 0}
-    header .badge,header .cta,.net,footer{display:none}
+    header .badge,header .cta,.languages,.net,footer{display:none}
     section.checklist{padding:12px 0}
     header .sub,.checklist p,.checklist a,h1 span{color:#222}
     fieldset{break-inside:avoid}
@@ -48,14 +56,15 @@
 <body>
 <header>
   <div class="badge">Zion AI Apps Network</div>
-  <h1>Site Survey <span>Planner</span></h1>
+  <h1>Site Survey Planner</h1>
   <p class="sub">Prepare a server or storage visit. Compare the work order with the equipment on site, record what is missing, and agree on the evidence the client will receive.</p>
   <a class="cta" href="https://ziontechgroup.com/discovery/">Start Free Discovery</a>
   <a class="cta alt" href="https://ziontechgroup.com/en/plans/">See Plans</a>
+  <nav class="languages" aria-label="Languages"><a href="./" lang="en" hreflang="en" aria-current="page">English</a><a href="./index-pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="./index-es.html" lang="es" hreflang="es">Español</a><a href="./index-fr.html" lang="fr" hreflang="fr">Français</a><a href="./index-de.html" lang="de" hreflang="de">Deutsch</a></nav>
 </header>
 <main>
 <section class="checklist" aria-labelledby="visit-checklist">
-  <h2 id="visit-checklist">Replacement-part visit checklist</h2>
+  <h2 id="visit-checklist" tabindex="-1">Replacement-part visit checklist</h2>
   <p>For a failed drive, a courier’s estimated arrival is only the first milestone. Ask the receiving contact to verify the part before agreeing on a service window. Tick each item when its evidence is in the ticket. Print the page to keep a working copy.</p>
   <fieldset>
     <legend>Part and access</legend>
@@ -74,12 +83,14 @@
     <label><input type="checkbox">The completion report records the asset, the work performed and the result confirmed by remote support.</label>
     <label><input type="checkbox">The report names the owner of each outstanding item, including the return of the removed part when required.</label>
   </fieldset>
-  <p>These checks stay in your browser. Keep approvals and the final report in the service ticket. The <a href="https://ziontechgroup.com/apps/field-service-evidence-guide.html">Field Service Evidence Guide</a> can help the team agree on the evidence before the visit.</p>
+  <p>These checks stay in your browser. Keep approvals and the final report in the service ticket.</p>
+  <p><a id="localized-evidence" href="https://ziontechgroup.com/zion-app-network/app-network-operations-evidence-checklist-2026.html#before-work" hreflang="en">Agree field evidence before the visit</a> · <a id="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-en.html" hreflang="en">Back to the app directory</a></p>
+  <p><a href="https://ziontechgroup.com/apps/field-service-evidence-guide.html" hreflang="en">Original Field Service Evidence Guide</a></p>
 </section>
 <section class="net">
   <h2>Part of the Zion AI Apps Network</h2>
   <div class="grid">
-    <div class="card"><h3><a href="https://ziontechgroup.com/">Zion Tech Group</a></h3><p>Enterprise IT services, AI consulting and field engineering — Brazil & global.</p></div>
+    <div class="card"><h3><a href="https://ziontechgroup.com/">Zion Tech Group</a></h3><p>Enterprise IT services, AI consulting and field engineering — Brazil &amp; global.</p></div>
     <div class="card"><h3><a href="https://ziontechgroup.com/zion-ai-field-dispatch/">AI Field Dispatch</a></h3><p>AI planner for field-engineer dispatch: skills, SLA windows, routing.</p></div>
     <div class="card"><h3><a href="https://ziontechgroup.com/zion-ai-sla-breach-sentinel/">AI SLA Breach Sentinel</a></h3><p>SLA monitoring, breach early-warning and credit calculation.</p></div>
     <div class="card"><h3><a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/">AI Spare Parts Matcher</a></h3><p>Part-number compatibility and availability intelligence.</p></div>
