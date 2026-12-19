@@ -30,6 +30,16 @@ async function check(){
    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),l.copy.intro);
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+   const overviewPrefix=lang==='en'?'':l.directory+'/';
+   for(const [slug,label] of [['zion-ai-sla-breach-sentinel',l.overviews.sla],['zion-ai-spare-parts-matcher',l.overviews.parts]]){
+    const target='https://ziontechgroup.com/'+overviewPrefix+slug+'/';
+    const a=page.locator('.net a[href="'+target+'"]');
+    assert.equal(await a.count(),1);
+    assert.equal(await a.innerText(),label);
+    assert.equal(await a.getAttribute('hreflang'),lang==='en'?null:lang);
+   }
+   assert.equal(await page.locator('.net a[href="https://ziontechgroup.com/zion-ai-field-dispatch/"]').count(),1);
+   assert.equal(await page.locator('.net a[href*="smart-dispatch-optimizer"]').count(),0);
    const labels=await page.locator('.checklist label').allTextContents();
    assert.deepEqual(labels,Array.from({length:8},(_,i)=>l.copy['c'+(i+1)]));
    assert.deepEqual(await page.locator('fieldset legend').allTextContents(),[l.copy.group1,l.copy.group2,l.copy.group3]);
