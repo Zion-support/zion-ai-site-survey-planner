@@ -36,6 +36,10 @@
       "card6": "Answer a free online questionnaire to get recommendations for your field operations and request a copy by email.",
       "privacy": "Privacy",
       "hosting": "Built on GitHub Pages"
+    },
+    "overviews": {
+      "sla": "AI SLA Breach Sentinel",
+      "parts": "AI Spare Parts Matcher"
     }
   },
   "pt-BR": {
@@ -75,6 +79,10 @@
       "card6": "Responda ao questionário online gratuito para receber recomendações de operação de campo e solicitar uma cópia por e-mail.",
       "privacy": "Privacidade",
       "hosting": "Hospedado no GitHub Pages"
+    },
+    "overviews": {
+      "sla": "Visão geral: Sentinel de Violação de SLA IA",
+      "parts": "Visão geral: Correspondente de Peças IA"
     }
   },
   "es": {
@@ -114,6 +122,10 @@
       "card6": "Responde el cuestionario online gratuito para recibir recomendaciones de campo y solicitar una copia por correo.",
       "privacy": "Privacidad",
       "hosting": "Alojado en GitHub Pages"
+    },
+    "overviews": {
+      "sla": "Descripción general: Centinela de incumplimiento de SLA IA",
+      "parts": "Descripción general: Buscador de repuestos IA"
     }
   },
   "fr": {
@@ -153,6 +165,10 @@
       "card6": "Répondez au questionnaire en ligne gratuit pour recevoir des recommandations et demander une copie par e-mail.",
       "privacy": "Confidentialité",
       "hosting": "Hébergé sur GitHub Pages"
+    },
+    "overviews": {
+      "sla": "Présentation : Sentinelle de violation de SLA IA",
+      "parts": "Présentation : Matching de pièces IA"
     }
   },
   "de": {
@@ -192,6 +208,10 @@
       "card6": "Beantworten Sie den kostenlosen Online-Fragebogen für Empfehlungen zum Außendienst und fordern Sie bei Bedarf eine Kopie per E-Mail an.",
       "privacy": "Datenschutz",
       "hosting": "Gehostet auf GitHub Pages"
+    },
+    "overviews": {
+      "sla": "Übersicht: KI-SLA-Verletzungs-Wächter",
+      "parts": "Übersicht: KI-Ersatzteile-Matching"
     }
   }
 }
