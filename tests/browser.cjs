@@ -26,6 +26,8 @@ async function check(){
    });
    assert.equal((await page.goto(url+'#visit-checklist')).status(),200);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('header .sub').innerText(),l.copy.intro);
+   assert.equal(await page.locator('meta[name=description]').getAttribute('content'),l.copy.intro);
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
    const labels=await page.locator('.checklist label').allTextContents();
