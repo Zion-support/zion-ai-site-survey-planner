@@ -13,6 +13,7 @@ async function check(){
   for(const width of [390,1366]) for(const [lang,l] of Object.entries(data)){
    const guide=network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work';
    const discoveryPaths={en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+   assert.deepEqual(Object.keys(discoveryPaths).sort(),Object.keys(data).sort());
    const discovery='https://ziontechgroup.com'+discoveryPaths[lang];
    const evidence='https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html';
    const directory=network+'directory-'+l.directory+'.html';
@@ -53,6 +54,7 @@ async function check(){
    for(const selector of ctas){
     const link=page.locator(selector);
     assert.equal(await link.getAttribute('href'),discovery);
+    assert.equal(await link.innerText(),selector.startsWith('header')?l.copy.discovery:l.copy.discoveryFull);
     assert.equal(await link.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
    }
    assert.equal(await page.locator('header .cta').nth(1).getAttribute('href'),'https://ziontechgroup.com/en/plans/');

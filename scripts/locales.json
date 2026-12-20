@@ -93,7 +93,7 @@
     "copy": {
       "title": "Planificador de visitas técnicas",
       "intro": "Prepara una visita para servidores o almacenamiento. Compara la orden con el equipo del sitio, registra lo que falta y acuerda las evidencias que recibirá el cliente.",
-      "discovery": "Iniciar Discovery gratuito (en portugués)",
+      "discovery": "Iniciar Discovery gratuito",
       "plans": "Ver planes (en inglés)",
       "checkTitle": "Lista de control para una visita de sustitución de pieza",
       "checkIntro": "Si falla un disco, la fecha estimada del transportista es solo el primer hito. Pide al contacto de recepción que compruebe la pieza antes de acordar la ventana de servicio. Marca cada punto cuando su evidencia esté en el ticket. Imprime la página para conservar una copia de trabajo.",
@@ -118,7 +118,7 @@
       "card3": "Seguimiento de SLA, alertas tempranas y cálculo de créditos.",
       "card4": "Compatibilidad y disponibilidad por número de pieza.",
       "card5": "Explora la red completa de apps de Zion.",
-      "discoveryFull": "Discovery online gratuito (en portugués)",
+      "discoveryFull": "Discovery online gratuito",
       "card6": "Responde el cuestionario online gratuito para recibir recomendaciones de campo y solicitar una copia por correo.",
       "privacy": "Privacidad",
       "hosting": "Alojado en GitHub Pages"
@@ -136,7 +136,7 @@
     "copy": {
       "title": "Planificateur de visites techniques",
       "intro": "Préparez une visite pour un serveur ou un système de stockage. Comparez l’ordre d’intervention avec le matériel sur site, notez les éléments manquants et convenez des preuves à transmettre au client.",
-      "discovery": "Démarrer le Discovery gratuit (en portugais)",
+      "discovery": "Démarrer le Discovery gratuit",
       "plans": "Voir les offres (en anglais)",
       "checkTitle": "Liste de contrôle pour une visite de remplacement de pièce",
       "checkIntro": "En cas de panne d’un disque, l’arrivée estimée du transporteur n’est qu’un premier jalon. Demandez au contact chargé de réceptionner la pièce de la vérifier avant de convenir du créneau d’intervention. Cochez chaque point lorsque son justificatif figure dans le ticket. Imprimez la page pour conserver une copie de travail.",
@@ -161,7 +161,7 @@
       "card3": "Suivi des SLA, alertes précoces et calcul des avoirs.",
       "card4": "Compatibilité et disponibilité par référence de pièce.",
       "card5": "Découvrez l’ensemble du réseau d’applications Zion.",
-      "discoveryFull": "Discovery gratuit en ligne (en portugais)",
+      "discoveryFull": "Discovery gratuit en ligne",
       "card6": "Répondez au questionnaire en ligne gratuit pour recevoir des recommandations et demander une copie par e-mail.",
       "privacy": "Confidentialité",
       "hosting": "Hébergé sur GitHub Pages"
@@ -179,7 +179,7 @@
     "copy": {
       "title": "Planer für technische Vor-Ort-Besuche",
       "intro": "Bereiten Sie einen Vor-Ort-Einsatz für Server oder Speichersysteme vor. Gleichen Sie den Auftrag mit der Technik vor Ort ab, halten Sie offene Punkte fest und vereinbaren Sie die Nachweise für den Kunden.",
-      "discovery": "Kostenloses Discovery starten (auf Portugiesisch)",
+      "discovery": "Kostenloses Discovery starten",
       "plans": "Tarife ansehen (auf Englisch)",
       "checkTitle": "Checkliste für den Austausch eines Ersatzteils",
       "checkIntro": "Bei einem ausgefallenen Laufwerk ist die voraussichtliche Ankunft des Transportdienstes nur der erste Meilenstein. Lassen Sie das Teil am Wareneingang prüfen, bevor Sie das Einsatzfenster vereinbaren. Haken Sie jeden Punkt ab, sobald der Nachweis im Ticket steht. Drucken Sie die Seite als Arbeitskopie aus.",
@@ -204,7 +204,7 @@
       "card3": "SLA-Überwachung, Frühwarnungen und Berechnung von Gutschriften.",
       "card4": "Kompatibilität und Verfügbarkeit anhand der Teilenummer.",
       "card5": "Entdecken Sie das gesamte App-Netzwerk von Zion.",
-      "discoveryFull": "Kostenloses Online-Discovery (auf Portugiesisch)",
+      "discoveryFull": "Kostenloses Online-Discovery",
       "card6": "Beantworten Sie den kostenlosen Online-Fragebogen für Empfehlungen zum Außendienst und fordern Sie bei Bedarf eine Kopie per E-Mail an.",
       "privacy": "Datenschutz",
       "hosting": "Gehostet auf GitHub Pages"
