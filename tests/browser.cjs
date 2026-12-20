@@ -12,6 +12,8 @@ async function check(){
  try{
   for(const width of [390,1366]) for(const [lang,l] of Object.entries(data)){
    const guide=network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work';
+   const discoveryPaths={en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+   const discovery='https://ziontechgroup.com'+discoveryPaths[lang];
    const evidence='https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html';
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
@@ -22,7 +24,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
-    if(u===guide.split('#')[0]||u===directory||u===evidence)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
+    if(u===guide.split('#')[0]||u===directory||u===evidence||u===discovery)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
     return r.abort();
    });
    assert.equal((await page.goto(url+'#visit-checklist')).status(),200);
@@ -46,7 +48,13 @@ async function check(){
    assert.deepEqual(await page.locator('fieldset legend').allTextContents(),[l.copy.group1,l.copy.group2,l.copy.group3]);
    assert.equal(await page.locator('form, script, textarea, select, input:not([type=checkbox])').count(),0);
    assert.equal(await page.evaluate(()=> document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
-   assert.equal(await page.locator('header .cta').nth(0).getAttribute('href'),'https://ziontechgroup.com/discovery/');
+   const ctas=['header .cta:first-of-type','.net .card:last-of-type h3 a','footer a:last-of-type'];
+   assert.equal(await page.locator('a[href="'+discovery+'"]').count(),3);
+   for(const selector of ctas){
+    const link=page.locator(selector);
+    assert.equal(await link.getAttribute('href'),discovery);
+    assert.equal(await link.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
+   }
    assert.equal(await page.locator('header .cta').nth(1).getAttribute('href'),'https://ziontechgroup.com/en/plans/');
    await page.waitForFunction(()=>document.activeElement?.id==='visit-checklist',undefined,{timeout:5000});
    for(const [i,box] of (await page.getByRole('checkbox').all()).entries()){
@@ -90,7 +98,12 @@ async function check(){
     assert.equal(await page.locator('nav [hreflang="'+locale+'"]').evaluate(e=>e.href),base+suffix(v));
     assert.equal(await page.locator('link[rel=alternate][hreflang="'+locale+'"]').getAttribute('href'),base+suffix(v));
    }
-   console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links OK');
+   for(const selector of ctas){
+    await Promise.all([page.waitForURL(discovery),page.locator(selector).press('Enter')]);
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    await page.goBack();
+   }
+   console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links and 3 Discovery CTAs OK');
    await page.close();
   }
  }finally{await browser.close();}

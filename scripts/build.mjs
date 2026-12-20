@@ -4,13 +4,15 @@ const data = JSON.parse(readFileSync(new URL('locales.json',src),'utf8'));
 const template = readFileSync(new URL('template.html',src),'utf8');
 const base = 'https://ziontechgroup.com/zion-ai-site-survey-planner/';
 const network = 'https://ziontechgroup.com/zion-app-network/';
+const discoveryPaths = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
 const route = x => x.route ? 'index-'+x.route+'.html' : '';
 const esc = s => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 for(const [lang,l] of Object.entries(data)) {
  const seo = ['<link rel="canonical" href="'+base+route(l)+'">',...Object.entries(data).map(([k,v])=>'<link rel="alternate" hreflang="'+k+'" href="'+base+route(v)+'">'),'<link rel="alternate" hreflang="x-default" href="'+base+'">'].join('\n');
  const nav = '<nav class="languages" aria-label="'+esc(l.nav)+'">'+Object.entries(data).map(([k,v])=>'<a href="./'+route(v)+'" lang="'+k+'" hreflang="'+k+'"'+(k===lang?' aria-current="page"':'')+'>'+esc(v.language)+'</a>').join('')+'</nav>';
  const overviewAttr = slug => 'href="https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+slug+'/"'+(lang==='en'?'':' hreflang="'+lang+'"');
- const values = {SLA_ATTR:overviewAttr('zion-ai-sla-breach-sentinel'),PARTS_ATTR:overviewAttr('zion-ai-spare-parts-matcher'),SLA_LABEL:esc(l.overviews.sla),PARTS_LABEL:esc(l.overviews.parts),...Object.fromEntries(Object.entries(l.copy).map(([k,v])=>[k,esc(v)])),LANG:lang,FIELD_GUIDE:'https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html',SEO:seo,NAV:nav,GUIDE:network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work',DIRECTORY:network+'directory-'+l.directory+'.html'};
+ const discoveryAttr = 'href="https://ziontechgroup.com'+discoveryPaths[lang]+'"'+(lang==='pt-BR'?'':' hreflang="'+lang+'"');
+ const values = {DISCOVERY_ATTR:discoveryAttr,SLA_ATTR:overviewAttr('zion-ai-sla-breach-sentinel'),PARTS_ATTR:overviewAttr('zion-ai-spare-parts-matcher'),SLA_LABEL:esc(l.overviews.sla),PARTS_LABEL:esc(l.overviews.parts),...Object.fromEntries(Object.entries(l.copy).map(([k,v])=>[k,esc(v)])),LANG:lang,FIELD_GUIDE:'https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html',SEO:seo,NAV:nav,GUIDE:network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work',DIRECTORY:network+'directory-'+l.directory+'.html'};
  const html = template.replace(/{{(\w+)}}/g,(_,key)=> {
   if(!Object.hasOwn(values,key)) throw Error('Unknown template key '+key);
   return values[key];
