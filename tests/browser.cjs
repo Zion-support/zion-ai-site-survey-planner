@@ -12,6 +12,7 @@ async function check(){
  try{
   for(const width of [390,1366]) for(const [lang,l] of Object.entries(data)){
    const guide=network+'app-network-operations-evidence-checklist-2026'+(l.route?'-'+l.route:'')+'.html#before-work';
+   const evidence='https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html';
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
    const page=await browser.newPage({viewport:{width,height:768}});
@@ -21,7 +22,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
-    if(u===guide.split('#')[0]||u===directory)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
+    if(u===guide.split('#')[0]||u===directory||u===evidence)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
     return r.abort();
    });
    assert.equal((await page.goto(url+'#visit-checklist')).status(),200);
@@ -66,11 +67,23 @@ async function check(){
    assert.equal(await page.locator(':focus').getAttribute('href'),guide);
    await page.keyboard.press('Tab');
    assert.equal(await page.locator(':focus').getAttribute('href'),directory);
+   const evidenceLink = page.locator('a[href="'+evidence+'"]');
+   assert.equal(await evidenceLink.count(),1);
+   assert.equal(await evidenceLink.innerText(),l.copy.oldGuide);
+   assert.equal(await evidenceLink.getAttribute('hreflang'),lang);
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator(':focus').getAttribute('href'),evidence);
+   await page.keyboard.press('Shift+Tab');
+   assert.equal(await page.locator(':focus').getAttribute('href'),directory);
    await Promise.all([page.waitForURL(directory),page.keyboard.press('Enter')]);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.goBack();
    await page.locator('#localized-evidence').press('Enter');
    await page.waitForURL(guide);
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   await evidenceLink.press('Enter');
+   await page.waitForURL(evidence);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    await page.goBack();
    for(const [locale,v] of Object.entries(data)){
