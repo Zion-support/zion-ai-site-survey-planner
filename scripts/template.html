@@ -52,7 +52,7 @@
   <div class="badge">Zion AI Apps Network</div>
   <h1>{{title}}</h1>
   <p class="sub">{{intro}}</p>
-  <a class="cta" href="https://ziontechgroup.com/discovery/">{{discovery}}</a>
+  <a class="cta" {{DISCOVERY_ATTR}}>{{discovery}}</a>
   <a class="cta alt" href="https://ziontechgroup.com/en/plans/">{{plans}}</a>
   {{NAV}}
 </header>
@@ -89,10 +89,10 @@
     <div class="card"><h3><a {{SLA_ATTR}}>{{SLA_LABEL}}</a></h3><p>{{card3}}</p></div>
     <div class="card"><h3><a {{PARTS_ATTR}}>{{PARTS_LABEL}}</a></h3><p>{{card4}}</p></div>
     <div class="card"><h3><a href="https://ziontechgroup.com/zion-network/">Zion Network</a></h3><p>{{card5}}</p></div>
-    <div class="card"><h3><a href="https://ziontechgroup.com/discovery/">{{discoveryFull}}</a></h3><p>{{card6}}</p></div>
+    <div class="card"><h3><a {{DISCOVERY_ATTR}}>{{discoveryFull}}</a></h3><p>{{card6}}</p></div>
   </div>
 </section>
 </main>
-<footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/privacy/" style="color:var(--mut)">{{privacy}}</a> · <a href="https://ziontechgroup.com/discovery/" style="color:var(--mut)">{{discoveryFull}}</a> · {{hosting}}</footer>
+<footer>© 2026 Zion Tech Group · <a href="https://ziontechgroup.com/privacy/" style="color:var(--mut)">{{privacy}}</a> · <a {{DISCOVERY_ATTR}} style="color:var(--mut)">{{discoveryFull}}</a> · {{hosting}}</footer>
 </body>
 </html>
