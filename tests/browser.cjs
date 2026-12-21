@@ -17,6 +17,7 @@ async function check(){
    const discovery='https://ziontechgroup.com'+discoveryPaths[lang];
    const evidence='https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html';
    const report=network+'field-service-completion-pack-2026'+(l.route?'-'+l.route:'')+'.html#representative-test';
+   const serial=network+'field-visit-handoff-2026'+(l.route?'-'+l.route:'')+'.html#replacement-serial-mismatch';
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
    const page=await browser.newPage({viewport:{width,height:768}});
@@ -26,6 +27,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
+    if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section></main></html>'});
     if(u===report.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="representative-test" tabindex="-1"><h1>Report fixture</h1></section></main></html>'});
     if(u===guide.split('#')[0]||u===directory||u===evidence||u===discovery)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
     return r.abort();
@@ -88,7 +90,7 @@ async function check(){
    const reportLink=page.locator('#report-example');
    assert.equal(await reportLink.innerText(),l.copy.reportExample);
    assert.equal(await reportLink.getAttribute('hreflang'),lang);
-   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report]);
+   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report,serial]);
    await page.keyboard.press('Tab');
    assert.equal(await page.locator('#report-example:focus').count(),1);
    await page.keyboard.press('Shift+Tab');
@@ -111,6 +113,16 @@ async function check(){
    await Promise.all([page.waitForURL(report),page.keyboard.press('Enter')]);
    await page.waitForFunction(()=>document.activeElement?.id==='representative-test',undefined,{timeout:5000});
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   await page.goBack();
+   await reportLink.press('Tab');
+   const serialLink=page.locator('#serial-mismatch-example:focus');
+   assert.equal(await serialLink.getAttribute('href'),serial);
+   assert.equal(await serialLink.getAttribute('hreflang'),lang);
+   assert.equal(await serialLink.innerText(),l.copy.serialExample);
+   await Promise.all([page.waitForURL(serial),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='replacement-serial-mismatch',undefined,{timeout:5000});
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   console.log(lang+' '+width+'px: same-language serial mismatch example and native section focus passed');
    await page.goBack();
    for(const [locale,v] of Object.entries(data)){
     assert.equal(await page.locator('nav [hreflang="'+locale+'"]').evaluate(e=>e.href),base+suffix(v));
