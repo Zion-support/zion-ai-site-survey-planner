@@ -1,13 +1,34 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
 const data=require('../scripts/locales.json');
 const base='https://ziontechgroup.com/zion-ai-site-survey-planner/';
 const network='https://ziontechgroup.com/zion-app-network/';
 const suffix=x=>x.route?'index-'+x.route+'.html':'';
 const files=Object.fromEntries(Object.values(data).map(l=>{const name=suffix(l)||'index.html';return [name,fs.readFileSync(path.join(__dirname,'..',name),'utf8')];}));
+const expectedPlans={
+ en:{href:'https://ziontechgroup.com/en/plans/',label:'See Plans',lang:'en',hreflang:null},
+ 'pt-BR':{href:'https://ziontechgroup.com/plans/',label:'Ver planos',lang:'pt-BR',hreflang:'pt-BR'},
+ es:{href:'https://ziontechgroup.com/en/plans/',label:'Ver planes (en inglés)',lang:'en',hreflang:null},
+ fr:{href:'https://ziontechgroup.com/en/plans/',label:'Voir les offres (en anglais)',lang:'en',hreflang:null},
+ de:{href:'https://ziontechgroup.com/en/plans/',label:'Tarife ansehen (auf Englisch)',lang:'en',hreflang:null},
+};
+function checkPlansStatic(){
+ assert.deepEqual(Object.keys(expectedPlans).sort(),Object.keys(data).sort());
+ for(const [lang,l] of Object.entries(data)){
+  const expected=expectedPlans[lang];
+  const anchors=[...files[suffix(l)||'index.html'].matchAll(/<a class="cta alt"([^>]*)>([^<]*)<\/a>/g)];
+  assert.equal(anchors.length,1,lang);
+  const [,attrs,label]=anchors[0];
+  assert.equal(attrs.match(/\bhref="([^"]*)"/)?.[1],expected.href,lang);
+  assert.equal(attrs.match(/\bhreflang="([^"]*)"/)?.[1]||null,expected.hreflang,lang);
+  assert.equal(label,expected.label,lang);
+  console.log(lang+': exact Plans route, label and language metadata OK');
+ }
+}
+checkPlansStatic();
 async function check(){
+ const {chromium}=require('playwright');
  const browser=await chromium.launch();
  try{
   for(const width of [390,1366]) for(const [lang,l] of Object.entries(data)){
@@ -20,6 +41,7 @@ async function check(){
    const serial=network+'field-visit-handoff-2026'+(l.route?'-'+l.route:'')+'.html#replacement-serial-mismatch';
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
+   const plans=expectedPlans[lang];
    const page=await browser.newPage({viewport:{width,height:768}});
    await page.route('**/*',r=>{
     const u=r.request().url();
@@ -27,6 +49,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
+    if(u===plans.href)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plans.lang+'"><link rel="canonical" href="'+plans.href+'"><main><h1>Plans fixture</h1></main></html>'});
     if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section></main></html>'});
     if(u===report.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="representative-test" tabindex="-1"><h1>Report fixture</h1></section></main></html>'});
     if(u===guide.split('#')[0]||u===directory||u===evidence||u===discovery)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
@@ -61,7 +84,10 @@ async function check(){
     assert.equal(await link.innerText(),selector.startsWith('header')?l.copy.discovery:l.copy.discoveryFull);
     assert.equal(await link.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
    }
-   assert.equal(await page.locator('header .cta').nth(1).getAttribute('href'),'https://ziontechgroup.com/en/plans/');
+   const plansLink=page.locator('header .cta.alt');
+   assert.equal(await plansLink.getAttribute('href'),plans.href);
+   assert.equal(await plansLink.innerText(),plans.label);
+   assert.equal(await plansLink.getAttribute('hreflang'),plans.hreflang);
    await page.waitForFunction(()=>document.activeElement?.id==='visit-checklist',undefined,{timeout:5000});
    for(const [i,box] of (await page.getByRole('checkbox').all()).entries()){
     assert.equal(await box.isChecked(),false);
@@ -133,9 +159,17 @@ async function check(){
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
     await page.goBack();
    }
+   await page.locator('header .cta:first-of-type').focus();
+   await page.keyboard.press('Tab');
+   assert.equal(await plansLink.evaluate(e=>e===document.activeElement),true);
+   await Promise.all([page.waitForURL(plans.href),page.keyboard.press('Enter')]);
+   assert.equal(await page.locator('html').getAttribute('lang'),plans.lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),plans.href);
+   await page.goBack();
+   console.log(lang+' '+width+'px: Plans Tab/Enter and destination language fixture OK');
    console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links, focused local report example and 3 Discovery CTAs OK');
    await page.close();
   }
  }finally{await browser.close();}
 }
-check().catch(e=>{console.error(e);process.exitCode=1;});
+if(!process.argv.includes('--static-only'))check().catch(e=>{console.error(e);process.exitCode=1;});
