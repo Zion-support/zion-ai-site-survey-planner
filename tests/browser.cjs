@@ -27,6 +27,43 @@ function checkPlansStatic(){
  }
 }
 checkPlansStatic();
+const warrantyContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/warranty-lens/#warranty-example",
+    "label": "Fictional warranty example: review incomplete evidence before assuming coverage"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/warranty-lens/index-pt-br.html#warranty-example",
+    "label": "Exemplo fictício de garantia: revise as evidências incompletas antes de presumir a cobertura"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/warranty-lens/index-es.html#warranty-example",
+    "label": "Ejemplo ficticio de garantía: revise las evidencias incompletas antes de dar por confirmada la cobertura"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/warranty-lens/index-fr.html#warranty-example",
+    "label": "Exemple fictif de garantie : examiner les justificatifs incomplets avant de supposer la couverture"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/warranty-lens/index-de.html#warranty-example",
+    "label": "Fiktives Garantiebeispiel: unvollständige Nachweise prüfen, bevor eine Deckung angenommen wird"
+  }
+};
+function checkWarrantyStatic(){
+ assert.deepEqual(Object.keys(warrantyContracts).sort(),Object.keys(data).sort());
+ for(const [lang,l] of Object.entries(data)){
+  const w=warrantyContracts[lang], html=files[suffix(l)||'index.html'];
+  const section=html.match(/<section class="checklist"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section,lang);
+  const anchors=[...section.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
+  assert.equal(anchors.length,6,lang);
+  assert.match(anchors.at(-2),/\bid="serial-mismatch-example"/);
+  assert.equal(anchors.at(-1),'<a id="warranty-evidence-example" href="'+w.href+'" hreflang="'+lang+'">'+w.label+'</a>',lang);
+  assert.equal((html.match(/\bid="warranty-evidence-example"/g)||[]).length,1,lang);
+  console.log(lang+': exact native warranty evidence link and checklist order OK');
+ }
+}
+checkWarrantyStatic();
 async function check(){
  const {chromium}=require('playwright');
  const browser=await chromium.launch();
@@ -42,6 +79,7 @@ async function check(){
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
    const plans=expectedPlans[lang];
+   const warranty=warrantyContracts[lang], warrantyDoc=warranty.href.split('#')[0];
    const page=await browser.newPage({viewport:{width,height:768}});
    await page.route('**/*',r=>{
     const u=r.request().url();
@@ -49,6 +87,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
+    if(u===warrantyDoc)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+warrantyDoc+'"></head><main><h2 id="warranty-example" tabindex="-1">Warranty evidence fixture</h2></main></html>'});
     if(u===plans.href)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plans.lang+'"><link rel="canonical" href="'+plans.href+'"><main><h1>Plans fixture</h1></main></html>'});
     if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section></main></html>'});
     if(u===report.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="representative-test" tabindex="-1"><h1>Report fixture</h1></section></main></html>'});
@@ -116,7 +155,7 @@ async function check(){
    const reportLink=page.locator('#report-example');
    assert.equal(await reportLink.innerText(),l.copy.reportExample);
    assert.equal(await reportLink.getAttribute('hreflang'),lang);
-   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report,serial]);
+   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report,serial,warranty.href]);
    await page.keyboard.press('Tab');
    assert.equal(await page.locator('#report-example:focus').count(),1);
    await page.keyboard.press('Shift+Tab');
@@ -149,6 +188,18 @@ async function check(){
    await page.waitForFunction(()=>document.activeElement?.id==='replacement-serial-mismatch',undefined,{timeout:5000});
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
    console.log(lang+' '+width+'px: same-language serial mismatch example and native section focus passed');
+   await page.goBack();
+   await page.locator('#serial-mismatch-example').press('Tab');
+   const warrantyLink=page.locator('#warranty-evidence-example:focus');
+   assert.equal(await warrantyLink.count(),1);
+   assert.equal(await warrantyLink.getAttribute('href'),warranty.href);
+   assert.equal(await warrantyLink.getAttribute('hreflang'),lang);
+   assert.equal(await warrantyLink.innerText(),warranty.label);
+   await Promise.all([page.waitForURL(warranty.href),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='warranty-example',undefined,{timeout:5000});
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),warrantyDoc);
+   console.log(lang+' '+width+'px: same-language warranty evidence Tab/Enter and native section focus fixture OK');
    await page.goBack();
    for(const [locale,v] of Object.entries(data)){
     assert.equal(await page.locator('nav [hreflang="'+locale+'"]').evaluate(e=>e.href),base+suffix(v));
