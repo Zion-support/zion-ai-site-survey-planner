@@ -32,7 +32,7 @@
       "network": "Part of the Zion AI Apps Network",
       "card1": "Enterprise IT services, AI consulting and field engineering — Brazil & global.",
       "card2": "AI planner for field-engineer dispatch: skills, SLA windows, routing.",
-      "card3": "SLA monitoring, breach early-warning and credit calculation.",
+      "card3": "Compare estimated ticket hours with one eight-hour shift per technician. A local planning heuristic, not live monitoring, an alert or a credit calculation.",
       "card4": "Review part identity and written supplier evidence. The guide does not confirm compatibility or live stock.",
       "card5": "Explore the full constellation of Zion AI apps.",
       "discoveryFull": "Free Online Discovery",
@@ -41,7 +41,7 @@
       "hosting": "Built on GitHub Pages"
     },
     "overviews": {
-      "sla": "AI SLA Breach Sentinel",
+      "sla": "SLA Risk Forecaster: illustrative workload check",
       "parts": "Spare Parts Matcher: manual verification guide"
     }
   },
@@ -78,7 +78,7 @@
       "network": "Parte da rede de apps de IA da Zion",
       "card1": "Serviços de TI, consultoria em IA e engenharia de campo no Brasil e no mundo.",
       "card2": "Planejamento de atendimento em campo: competências, janelas de SLA e roteamento.",
-      "card3": "Monitoramento de SLA, alertas antecipados e cálculo de créditos.",
+      "card3": "Compare as horas estimadas dos chamados com um turno de oito horas por técnico. É uma estimativa local de planejamento, não monitoramento em tempo real, alerta nem cálculo de créditos.",
       "card4": "Revise a identificação da peça e as evidências escritas do fornecedor. O guia não confirma compatibilidade nem estoque em tempo real.",
       "card5": "Explore a rede completa de apps Zion.",
       "discoveryFull": "Discovery online gratuito",
@@ -87,7 +87,7 @@
       "hosting": "Hospedado no GitHub Pages"
     },
     "overviews": {
-      "sla": "Visão geral: Sentinel de Violação de SLA IA",
+      "sla": "Indicador de risco de SLA: verificação ilustrativa de carga de trabalho",
       "parts": "Comparador de peças: guia de verificação manual"
     }
   },
@@ -124,7 +124,7 @@
       "network": "Parte de la red de apps de IA de Zion",
       "card1": "Servicios de TI, consultoría de IA e ingeniería de campo en Brasil y el resto del mundo.",
       "card2": "Planificación de visitas de campo: competencias, ventanas de SLA y rutas.",
-      "card3": "Seguimiento de SLA, alertas tempranas y cálculo de créditos.",
+      "card3": "Compare las horas estimadas de las incidencias con un turno de ocho horas por técnico. Es una heurística local de planificación, no monitorización en tiempo real, alerta ni cálculo de créditos.",
       "card4": "Revisa la identificación de la pieza y la evidencia escrita del proveedor. La guía no confirma compatibilidad ni existencias en tiempo real.",
       "card5": "Explora la red completa de apps de Zion.",
       "discoveryFull": "Discovery online gratuito",
@@ -133,7 +133,7 @@
       "hosting": "Alojado en GitHub Pages"
     },
     "overviews": {
-      "sla": "Descripción general: Centinela de incumplimiento de SLA IA",
+      "sla": "Indicador de riesgo de SLA: comprobación ilustrativa de la carga de trabajo",
       "parts": "Comparador de repuestos: guía de verificación manual"
     }
   },
@@ -170,7 +170,7 @@
       "network": "Membre du réseau d’applications IA de Zion",
       "card1": "Services informatiques, conseil en IA et interventions sur le terrain au Brésil et à l’international.",
       "card2": "Planification des interventions : compétences, créneaux SLA et itinéraires.",
-      "card3": "Suivi des SLA, alertes précoces et calcul des avoirs.",
+      "card3": "Comparez les heures estimées pour les tickets à une journée de huit heures par technicien. Il s’agit d’une aide locale à la planification, et non d’un suivi en temps réel, d’une alerte ou d’un calcul d’avoirs.",
       "card4": "Vérifiez l’identification de la pièce et les justificatifs écrits du fournisseur. Le guide ne confirme ni la compatibilité ni les stocks en temps réel.",
       "card5": "Découvrez l’ensemble du réseau d’applications Zion.",
       "discoveryFull": "Discovery gratuit en ligne",
@@ -179,7 +179,7 @@
       "hosting": "Hébergé sur GitHub Pages"
     },
     "overviews": {
-      "sla": "Présentation : Sentinelle de violation de SLA IA",
+      "sla": "Indicateur de risque SLA : estimation illustrative de la charge de travail",
       "parts": "Comparateur de pièces : guide de vérification manuelle"
     }
   },
@@ -216,7 +216,7 @@
       "network": "Teil des KI-App-Netzwerks von Zion",
       "card1": "IT-Dienstleistungen, KI-Beratung und Vor-Ort-Einsätze in Brasilien und weltweit.",
       "card2": "Einsatzplanung: Kompetenzen, SLA-Zeitfenster und Routen.",
-      "card3": "SLA-Überwachung, Frühwarnungen und Berechnung von Gutschriften.",
+      "card3": "Vergleichen Sie die geschätzten Ticketstunden mit einer Acht-Stunden-Schicht je Fachkraft. Dies ist eine lokale Planungshilfe, keine Live-Überwachung, Warnung oder Gutschriftberechnung.",
       "card4": "Prüfen Sie die Teileidentifikation und schriftliche Lieferantennachweise. Der Leitfaden bestätigt weder Kompatibilität noch Live-Bestände.",
       "card5": "Entdecken Sie das gesamte App-Netzwerk von Zion.",
       "discoveryFull": "Kostenloses Online-Discovery",
@@ -225,7 +225,7 @@
       "hosting": "Gehostet auf GitHub Pages"
     },
     "overviews": {
-      "sla": "Übersicht: KI-SLA-Verletzungs-Wächter",
+      "sla": "SLA-Risikoindikator: beispielhafter Auslastungscheck",
       "parts": "Ersatzteilvergleich: Leitfaden zur manuellen Prüfung"
     }
   }
