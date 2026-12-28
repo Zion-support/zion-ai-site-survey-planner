@@ -33,7 +33,7 @@
       "card1": "Enterprise IT services, AI consulting and field engineering — Brazil & global.",
       "card2": "AI planner for field-engineer dispatch: skills, SLA windows, routing.",
       "card3": "SLA monitoring, breach early-warning and credit calculation.",
-      "card4": "Part-number compatibility and availability intelligence.",
+      "card4": "Review part identity and written supplier evidence. The guide does not confirm compatibility or live stock.",
       "card5": "Explore the full constellation of Zion AI apps.",
       "discoveryFull": "Free Online Discovery",
       "card6": "Answer a free online questionnaire to get recommendations for your field operations and request a copy by email.",
@@ -42,7 +42,7 @@
     },
     "overviews": {
       "sla": "AI SLA Breach Sentinel",
-      "parts": "AI Spare Parts Matcher"
+      "parts": "Spare Parts Matcher: manual verification guide"
     }
   },
   "pt-BR": {
@@ -79,7 +79,7 @@
       "card1": "Serviços de TI, consultoria em IA e engenharia de campo no Brasil e no mundo.",
       "card2": "Planejamento de atendimento em campo: competências, janelas de SLA e roteamento.",
       "card3": "Monitoramento de SLA, alertas antecipados e cálculo de créditos.",
-      "card4": "Compatibilidade e disponibilidade por número de peça.",
+      "card4": "Revise a identificação da peça e as evidências escritas do fornecedor. O guia não confirma compatibilidade nem estoque em tempo real.",
       "card5": "Explore a rede completa de apps Zion.",
       "discoveryFull": "Discovery online gratuito",
       "card6": "Responda ao questionário online gratuito para receber recomendações de operação de campo e solicitar uma cópia por e-mail.",
@@ -88,7 +88,7 @@
     },
     "overviews": {
       "sla": "Visão geral: Sentinel de Violação de SLA IA",
-      "parts": "Visão geral: Correspondente de Peças IA"
+      "parts": "Comparador de peças: guia de verificação manual"
     }
   },
   "es": {
@@ -125,7 +125,7 @@
       "card1": "Servicios de TI, consultoría de IA e ingeniería de campo en Brasil y el resto del mundo.",
       "card2": "Planificación de visitas de campo: competencias, ventanas de SLA y rutas.",
       "card3": "Seguimiento de SLA, alertas tempranas y cálculo de créditos.",
-      "card4": "Compatibilidad y disponibilidad por número de pieza.",
+      "card4": "Revisa la identificación de la pieza y la evidencia escrita del proveedor. La guía no confirma compatibilidad ni existencias en tiempo real.",
       "card5": "Explora la red completa de apps de Zion.",
       "discoveryFull": "Discovery online gratuito",
       "card6": "Responde el cuestionario online gratuito para recibir recomendaciones de campo y solicitar una copia por correo.",
@@ -134,7 +134,7 @@
     },
     "overviews": {
       "sla": "Descripción general: Centinela de incumplimiento de SLA IA",
-      "parts": "Descripción general: Buscador de repuestos IA"
+      "parts": "Comparador de repuestos: guía de verificación manual"
     }
   },
   "fr": {
@@ -171,7 +171,7 @@
       "card1": "Services informatiques, conseil en IA et interventions sur le terrain au Brésil et à l’international.",
       "card2": "Planification des interventions : compétences, créneaux SLA et itinéraires.",
       "card3": "Suivi des SLA, alertes précoces et calcul des avoirs.",
-      "card4": "Compatibilité et disponibilité par référence de pièce.",
+      "card4": "Vérifiez l’identification de la pièce et les justificatifs écrits du fournisseur. Le guide ne confirme ni la compatibilité ni les stocks en temps réel.",
       "card5": "Découvrez l’ensemble du réseau d’applications Zion.",
       "discoveryFull": "Discovery gratuit en ligne",
       "card6": "Répondez au questionnaire en ligne gratuit pour recevoir des recommandations et demander une copie par e-mail.",
@@ -180,7 +180,7 @@
     },
     "overviews": {
       "sla": "Présentation : Sentinelle de violation de SLA IA",
-      "parts": "Présentation : Matching de pièces IA"
+      "parts": "Comparateur de pièces : guide de vérification manuelle"
     }
   },
   "de": {
@@ -217,7 +217,7 @@
       "card1": "IT-Dienstleistungen, KI-Beratung und Vor-Ort-Einsätze in Brasilien und weltweit.",
       "card2": "Einsatzplanung: Kompetenzen, SLA-Zeitfenster und Routen.",
       "card3": "SLA-Überwachung, Frühwarnungen und Berechnung von Gutschriften.",
-      "card4": "Kompatibilität und Verfügbarkeit anhand der Teilenummer.",
+      "card4": "Prüfen Sie die Teileidentifikation und schriftliche Lieferantennachweise. Der Leitfaden bestätigt weder Kompatibilität noch Live-Bestände.",
       "card5": "Entdecken Sie das gesamte App-Netzwerk von Zion.",
       "discoveryFull": "Kostenloses Online-Discovery",
       "card6": "Beantworten Sie den kostenlosen Online-Fragebogen für Empfehlungen zum Außendienst und fordern Sie bei Bedarf eine Kopie per E-Mail an.",
@@ -226,7 +226,7 @@
     },
     "overviews": {
       "sla": "Übersicht: KI-SLA-Verletzungs-Wächter",
-      "parts": "Übersicht: KI-Ersatzteile-Matching"
+      "parts": "Ersatzteilvergleich: Leitfaden zur manuellen Prüfung"
     }
   }
 }

@@ -64,6 +64,28 @@ function checkWarrantyStatic(){
  }
 }
 checkWarrantyStatic();
+const partsContracts={"en":{"label":"Spare Parts Matcher: manual verification guide","description":"Review part identity and written supplier evidence. The guide does not confirm compatibility or live stock."},"pt-BR":{"label":"Comparador de peças: guia de verificação manual","description":"Revise a identificação da peça e as evidências escritas do fornecedor. O guia não confirma compatibilidade nem estoque em tempo real."},"es":{"label":"Comparador de repuestos: guía de verificación manual","description":"Revisa la identificación de la pieza y la evidencia escrita del proveedor. La guía no confirma compatibilidad ni existencias en tiempo real."},"fr":{"label":"Comparateur de pièces : guide de vérification manuelle","description":"Vérifiez l’identification de la pièce et les justificatifs écrits du fournisseur. Le guide ne confirme ni la compatibilité ni les stocks en temps réel."},"de":{"label":"Ersatzteilvergleich: Leitfaden zur manuellen Prüfung","description":"Prüfen Sie die Teileidentifikation und schriftliche Lieferantennachweise. Der Leitfaden bestätigt weder Kompatibilität noch Live-Bestände."}};
+const partsURL=l=>'https://ziontechgroup.com/zion-ai-spare-parts-matcher/'+suffix(l)+'#guide';
+function checkPartsStatic(pages=files){
+ for(const [lang,l] of Object.entries(data)){
+  const html=pages[suffix(l)||'index.html'];
+  const net=html.match(/<section class="net"[\s\S]*?<\/section>/)[0];
+  const card=net.match(/<div class="card"><h3><a id="spare-verification-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a><\/h3><p>([^<]+)<\/p><\/div>/);
+  assert.ok(card,lang);
+  assert.deepEqual(card.slice(1),[partsURL(l),lang,partsContracts[lang].label,partsContracts[lang].description],lang);
+  assert.equal((html.match(/id="spare-verification-link"/g)||[]).length,1,lang);
+  assert.equal([...net.matchAll(/<div class="card">/g)].length,6,lang);
+ }
+ console.log('Five native spare verification cards, six original card positions preserved');
+}
+checkPartsStatic();
+const wrongOverview=files['index-pt-br.html'].replace('https://ziontechgroup.com/zion-ai-spare-parts-matcher/index-pt-br.html#guide','https://ziontechgroup.com/pt/zion-ai-spare-parts-matcher/');
+assert.notEqual(wrongOverview,files['index-pt-br.html']);
+assert.throws(()=>checkPartsStatic({...files,'index-pt-br.html':wrongOverview}));
+const unsupportedClaim=files['index.html'].replace(partsContracts.en.description,'Part-number compatibility and availability intelligence.');
+assert.notEqual(unsupportedClaim,files['index.html']);
+assert.throws(()=>checkPartsStatic({...files,'index.html':unsupportedClaim}));
+console.log('Two negative parts-link/capability mutations rejected');
 async function check(){
  const {chromium}=require('playwright');
  const browser=await chromium.launch();
@@ -87,6 +109,7 @@ async function check(){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
     }
+    if(u===partsURL(l).split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u+'"></head><main id="guide" tabindex="-1"><h1>Read-only spare verification fixture</h1></main></html>'});
     if(u===warrantyDoc)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+warrantyDoc+'"></head><main><h2 id="warranty-example" tabindex="-1">Warranty evidence fixture</h2></main></html>'});
     if(u===plans.href)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plans.lang+'"><link rel="canonical" href="'+plans.href+'"><main><h1>Plans fixture</h1></main></html>'});
     if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section></main></html>'});
@@ -101,13 +124,20 @@ async function check(){
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
    const overviewPrefix=lang==='en'?'':l.directory+'/';
-   for(const [slug,label] of [['zion-ai-sla-breach-sentinel',l.overviews.sla],['zion-ai-spare-parts-matcher',l.overviews.parts]]){
+   for(const [slug,label] of [['zion-ai-sla-breach-sentinel',l.overviews.sla]]){
     const target='https://ziontechgroup.com/'+overviewPrefix+slug+'/';
     const a=page.locator('.net a[href="'+target+'"]');
     assert.equal(await a.count(),1);
     assert.equal(await a.innerText(),label);
     assert.equal(await a.getAttribute('hreflang'),lang==='en'?null:lang);
    }
+   const parts=page.locator('#spare-verification-link');
+   assert.equal(await parts.count(),1);
+   assert.equal(await parts.getAttribute('href'),partsURL(l));
+   assert.equal(await parts.getAttribute('hreflang'),lang);
+   assert.equal(await parts.innerText(),partsContracts[lang].label);
+   assert.equal(await page.locator('.net .card').nth(3).locator('p').innerText(),partsContracts[lang].description);
+   assert.equal(await page.locator('.net .card').nth(3).locator('a').getAttribute('id'),'spare-verification-link');
    assert.equal(await page.locator('.net a[href="https://ziontechgroup.com/zion-ai-field-dispatch/"]').count(),1);
    assert.equal(await page.locator('.net a[href*="smart-dispatch-optimizer"]').count(),0);
    const labels=await page.locator('.checklist label').allTextContents();
@@ -218,6 +248,30 @@ async function check(){
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),plans.href);
    await page.goBack();
    console.log(lang+' '+width+'px: Plans Tab/Enter and destination language fixture OK');
+   await page.goto(url+'#visit-checklist');
+   await page.waitForFunction(()=>document.activeElement?.id==='visit-checklist');
+   for(let i=0;i<8;i++){
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('input:focus').evaluate(e=>[...document.querySelectorAll('input')].indexOf(e)),i);
+   }
+   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/','https://ziontechgroup.com/zion-ai-field-dispatch/','https://ziontechgroup.com/'+overviewPrefix+'zion-ai-sla-breach-sentinel/'];
+   for(const target of priorLinks){
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator(':focus').getAttribute('href'),target);
+   }
+   await page.keyboard.press('Tab');
+   assert.equal(await page.locator('#spare-verification-link:focus').count(),1);
+   assert.equal(await page.locator('#spare-verification-link:focus').evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+   await Promise.all([page.waitForURL(partsURL(l)),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='guide');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),partsURL(l).split('#')[0]);
+   assert.equal(await page.locator('form,input,select,textarea,script').count(),0);
+   await page.goBack();
+   assert.equal(page.url(),url+'#visit-checklist');
+   assert.deepEqual(await page.locator('.checklist label').allTextContents(),labels);
+   assert.equal(await page.locator('input:checked').count(),0);
+   console.log(lang+' '+width+'px: native spare verification keyboard and Back, eight untouched checks');
    console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links, focused local report example and 3 Discovery CTAs OK');
    await page.close();
   }
