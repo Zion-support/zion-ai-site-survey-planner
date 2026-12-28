@@ -171,6 +171,48 @@ function checkDispatchStatic(pages=files){
  }
 }
 checkDispatchStatic();
+const rackContracts={
+  "en": [
+    "The authorized site contact has confirmed access to the specific rack or equipment, any required escort, the visit window and its time zone in writing.",
+    "Fictional example: remote support confirms the server responds and building entry is confirmed, but access to the specific rack is not authorized. Leave the access check unchecked; record the owner and next update time. Marking a box does not authorize a visit or replace written client acceptance, the matching purchase order or Zion’s separate release.",
+    "Fictional rack access evidence: distinguish building entry from rack authorization"
+  ],
+  "pt-BR": [
+    "O contato autorizado do local confirmou por escrito o acesso ao rack ou equipamento específico, eventual acompanhante, a janela da visita e o fuso horário.",
+    "Exemplo fictício: o suporte remoto confirma que o servidor responde e a entrada no prédio está confirmada, mas o acesso ao rack específico não foi autorizado. Deixe o item de acesso desmarcado; registre o responsável e o horário da próxima atualização. Marcar uma caixa não autoriza a visita nem substitui o aceite escrito do cliente, o pedido de compra correspondente ou a liberação separada da Zion.",
+    "Exemplo fictício: diferencie a entrada no prédio da autorização para o rack"
+  ],
+  "es": [
+    "El contacto autorizado del sitio confirmó por escrito el acceso al rack o equipo específico, el acompañamiento necesario, la ventana de visita y su zona horaria.",
+    "Ejemplo ficticio: el soporte remoto confirma que el servidor responde y la entrada al edificio está confirmada, pero no se ha autorizado el acceso al rack concreto. Deje sin marcar el punto de acceso; anote el responsable y la hora de la próxima actualización. Marcar una casilla no autoriza la visita ni sustituye la aceptación escrita del cliente, la orden de compra correspondiente o la autorización independiente de Zion.",
+    "Ejemplo ficticio: distinga la entrada al edificio de la autorización para el rack"
+  ],
+  "fr": [
+    "Le contact habilité du site a confirmé par écrit l’accès à la baie ou au matériel concerné, l’éventuel accompagnement, le créneau d’intervention et son fuseau horaire.",
+    "Exemple fictif : l’assistance à distance confirme que le serveur répond et l’entrée dans le bâtiment est confirmée, mais l’accès à la baie concernée n’est pas autorisé. Laissez la case d’accès décochée ; consignez le responsable et l’heure de la prochaine mise à jour. Cocher une case ne vaut pas autorisation et ne remplace ni l’accord écrit du client, ni le bon de commande correspondant, ni l’autorisation distincte de Zion.",
+    "Exemple fictif : distinguer l’entrée dans le bâtiment de l’autorisation d’accès à la baie"
+  ],
+  "de": [
+    "Die zuständige Ansprechperson am Standort hat den Zugang zum konkreten Rack oder Gerät, eine etwaig erforderliche Begleitung, das Einsatzfenster und dessen Zeitzone schriftlich bestätigt.",
+    "Fiktives Beispiel: Der Fernsupport bestätigt, dass der Server antwortet, und der Gebäudezutritt ist bestätigt, der Zugang zum konkreten Rack ist jedoch nicht freigegeben. Lassen Sie das Zugangsfeld unmarkiert; halten Sie die zuständige Person und den Zeitpunkt der nächsten Rückmeldung fest. Das Ankreuzen ist keine Genehmigung und ersetzt weder die schriftliche Zustimmung des Kunden noch die zugehörige Bestellung oder die separate Freigabe durch Zion.",
+    "Fiktives Beispiel: Gebäudezutritt und Rackfreigabe unterscheiden"
+  ]
+};
+function checkRack(pages=files){
+ for(const [lang,l] of Object.entries(data)){
+  const html=pages[suffix(l)||'index.html'], contract=rackContracts[lang];
+  const textEsc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const href=network+'field-visit-handoff-2026'+(l.route?'-'+l.route:'')+'.html#rack-access-evidence';
+  assert.ok(html.includes('<label><input type="checkbox">'+textEsc(contract[0])+'</label>'),lang);
+  assert.ok(html.includes('<p id="rack-access-note">'+textEsc(contract[1])+'</p>'),lang);
+  assert.ok(html.includes('<a id="rack-access-example" href="'+href+'" hreflang="'+lang+'" aria-describedby="rack-access-note">'+textEsc(contract[2])+'</a>'),lang);
+ }
+}
+checkRack();
+assert.throws(()=>checkRack({...files,'index.html':files['index.html'].replace('specific rack or equipment','building')}));
+assert.throws(()=>checkRack({...files,'index-fr.html':files['index-fr.html'].replace('field-visit-handoff-2026-fr.html#rack-access-evidence','field-visit-handoff-2026.html#rack-access-evidence')}));
+assert.throws(()=>checkRack({...files,'index.html':files['index.html'].replace('id="rack-access-note"','id="removed-note"')}));
+console.log('Five localized access contracts; three unsafe mutations rejected');
 const wrongDispatch=files['index-fr.html'].replace(dispatchContracts.fr.href,dispatchContracts.en.href);
 assert.notEqual(wrongDispatch,files['index-fr.html']);
 assert.throws(()=>checkDispatchStatic({...files,'index-fr.html':wrongDispatch}));
@@ -190,6 +232,7 @@ async function check(){
    const evidence='https://ziontechgroup.com/'+(lang==='en'?'':l.directory+'/')+'apps/field-service-evidence-guide.html';
    const report=network+'field-service-completion-pack-2026'+(l.route?'-'+l.route:'')+'.html#representative-test';
    const serial=network+'field-visit-handoff-2026'+(l.route?'-'+l.route:'')+'.html#replacement-serial-mismatch';
+   const rack=serial.replace('#replacement-serial-mismatch','#rack-access-evidence');
    const directory=network+'directory-'+l.directory+'.html';
    const url=base+suffix(l);
    const plans=expectedPlans[lang];
@@ -214,7 +257,7 @@ async function check(){
     if(u===partsURL(l).split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u+'"></head><main id="guide" tabindex="-1"><h1>Read-only spare verification fixture</h1></main></html>'});
     if(u===warrantyDoc)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+warrantyDoc+'"></head><main><h2 id="warranty-example" tabindex="-1">Warranty evidence fixture</h2></main></html>'});
     if(u===plans.href)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+plans.lang+'"><link rel="canonical" href="'+plans.href+'"><main><h1>Plans fixture</h1></main></html>'});
-    if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section></main></html>'});
+    if(u===serial.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="replacement-serial-mismatch" tabindex="-1"><h1>Serial mismatch fixture</h1></section><section id="rack-access-evidence" tabindex="-1"><h2>Rack access fixture</h2><p>Remote check and building entry do not authorize rack access.</p></section></main></html>'});
     if(u===report.split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="representative-test" tabindex="-1"><h1>Report fixture</h1></section></main></html>'});
     if(u===guide.split('#')[0]||u===directory||u===evidence||u===discovery)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h1 id="before-work">Local fixture</h1></main></html>'});
     return r.abort();
@@ -292,7 +335,7 @@ async function check(){
    const reportLink=page.locator('#report-example');
    assert.equal(await reportLink.innerText(),l.copy.reportExample);
    assert.equal(await reportLink.getAttribute('hreflang'),lang);
-   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report,serial,warranty.href]);
+   assert.deepEqual(await page.locator('.checklist a').evaluateAll(links=>links.map(a=>a.href)),[guide,directory,evidence,report,serial,warranty.href,rack]);
    await page.keyboard.press('Tab');
    assert.equal(await page.locator('#report-example:focus').count(),1);
    await page.keyboard.press('Shift+Tab');
@@ -338,6 +381,23 @@ async function check(){
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),warrantyDoc);
    console.log(lang+' '+width+'px: same-language warranty evidence Tab/Enter and native section focus fixture OK');
    await page.goBack();
+   await page.locator('#warranty-evidence-example').press('Tab');
+   const rackLink=page.locator('#rack-access-example:focus');
+   assert.equal(await rackLink.count(),1);
+   assert.equal(await rackLink.getAttribute('href'),rack);
+   assert.equal(await rackLink.getAttribute('hreflang'),lang);
+   assert.equal(await rackLink.getAttribute('aria-describedby'),'rack-access-note');
+   assert.equal(await page.locator('#rack-access-note').innerText(),rackContracts[lang][1]);
+   assert.equal(await rackLink.innerText(),rackContracts[lang][2]);
+   assert.equal(await rackLink.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+   await Promise.all([page.waitForURL(rack),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='rack-access-evidence');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('#rack-access-evidence input,#rack-access-evidence button,#rack-access-evidence form').count(),0);
+   await page.goBack();
+   assert.equal(await page.locator('input:checked').count(),0);
+   assert.equal(await page.locator('input[type=checkbox]').count(),8);
+   console.log(lang+' '+width+'px: rack authorization evidence keyboard/Back, eight untouched checks');
    for(const [locale,v] of Object.entries(data)){
     assert.equal(await page.locator('nav [hreflang="'+locale+'"]').evaluate(e=>e.href),base+suffix(v));
     assert.equal(await page.locator('link[rel=alternate][hreflang="'+locale+'"]').getAttribute('href'),base+suffix(v));
@@ -361,7 +421,7 @@ async function check(){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator('input:focus').evaluate(e=>[...document.querySelectorAll('input')].indexOf(e)),i);
    }
-   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/',dispatch.href,sla.href];
+   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,rack,'https://ziontechgroup.com/',dispatch.href,sla.href];
    for(const target of priorLinks){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('href'),target);
