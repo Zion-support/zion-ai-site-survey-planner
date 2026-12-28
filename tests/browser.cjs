@@ -56,9 +56,10 @@ function checkWarrantyStatic(){
   const section=html.match(/<section class="checklist"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section,lang);
   const anchors=[...section.matchAll(/<a\b[^>]*>[^<]*<\/a>/g)].map(x=>x[0]);
-  assert.equal(anchors.length,6,lang);
-  assert.match(anchors.at(-2),/\bid="serial-mismatch-example"/);
-  assert.equal(anchors.at(-1),'<a id="warranty-evidence-example" href="'+w.href+'" hreflang="'+lang+'">'+w.label+'</a>',lang);
+  assert.equal(anchors.length,7,lang);
+  assert.match(anchors.at(-1),/\bid="rack-access-example"/);
+  assert.match(anchors.at(-3),/\bid="serial-mismatch-example"/);
+  assert.equal(anchors.at(-2),'<a id="warranty-evidence-example" href="'+w.href+'" hreflang="'+lang+'">'+w.label+'</a>',lang);
   assert.equal((html.match(/\bid="warranty-evidence-example"/g)||[]).length,1,lang);
   console.log(lang+': exact native warranty evidence link and checklist order OK');
  }
