@@ -132,6 +132,52 @@ const oldSlaClaim=files['index.html'].replace(slaContracts.en.description,'SLA m
 assert.notEqual(oldSlaClaim,files['index.html']);
 assert.throws(()=>checkSlaStatic({...files,'index.html':oldSlaClaim}));
 console.log('Five native SLA workload cards, stale URL and claim mutations rejected');
+const dispatchContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/smart-dispatch-optimizer/#dispatch-example",
+    "label": "Field visit planning: manual qualification review",
+    "description": "Compare documented certification and written availability for a proposed visit. A read-only guide, not automatic routing, booking or dispatch."
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/smart-dispatch-optimizer/index-pt-br.html#dispatch-example",
+    "label": "Planejamento da visita: revisão manual da qualificação",
+    "description": "Compare a certificação documentada e a disponibilidade por escrito para uma visita proposta. Guia de consulta, sem roteamento automático, reserva ou envio de técnicos."
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/smart-dispatch-optimizer/index-es.html#dispatch-example",
+    "label": "Planificación de la visita: revisión manual de cualificaciones",
+    "description": "Compare la certificación documentada y la disponibilidad por escrito para una visita propuesta. Guía de solo lectura, sin rutas automáticas, reservas ni envío de técnicos."
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/smart-dispatch-optimizer/index-fr.html#dispatch-example",
+    "label": "Planification de l’intervention : vérification manuelle des qualifications",
+    "description": "Comparez la certification documentée et la disponibilité confirmée par écrit pour une intervention proposée. Guide en lecture seule, sans itinéraire automatique, réservation ni envoi de techniciens."
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/smart-dispatch-optimizer/index-de.html#dispatch-example",
+    "label": "Einsatzplanung: manuelle Prüfung der Qualifikation",
+    "description": "Vergleichen Sie dokumentierte Zertifizierung und schriftlich bestätigte Verfügbarkeit für einen geplanten Einsatz. Ein Leitfaden zum Lesen, ohne automatische Routenplanung, Buchung oder Entsendung."
+  }
+};
+function checkDispatchStatic(pages=files){
+ for(const [lang,l] of Object.entries(data)){
+  const html=pages[suffix(l)||'index.html'], v=dispatchContracts[lang];
+  const net=html.match(/<section class="net"[\s\S]*?<\/section>/)[0];
+  const cards=[...net.matchAll(/<div class="card">[\s\S]*?<\/div>/g)].map(x=>x[0]);
+  assert.equal(cards.length,6,lang);
+  assert.equal(cards[1],'<div class="card"><h3><a id="dispatch-guide-link" href="'+v.href+'" hreflang="'+lang+'">'+v.label+'</a></h3><p>'+v.description+'</p></div>',lang);
+  assert.equal((html.match(/\bid="dispatch-guide-link"/g)||[]).length,1,lang);
+  assert.ok(!net.includes('zion-ai-field-dispatch/'),lang);
+ }
+}
+checkDispatchStatic();
+const wrongDispatch=files['index-fr.html'].replace(dispatchContracts.fr.href,dispatchContracts.en.href);
+assert.notEqual(wrongDispatch,files['index-fr.html']);
+assert.throws(()=>checkDispatchStatic({...files,'index-fr.html':wrongDispatch}));
+const oldDispatchClaim=files['index.html'].replace(dispatchContracts.en.description,'AI planner for field-engineer dispatch: skills, SLA windows, routing.');
+assert.notEqual(oldDispatchClaim,files['index.html']);
+assert.throws(()=>checkDispatchStatic({...files,'index.html':oldDispatchClaim}));
+console.log('Five native dispatch-guide cards, stale URL and claim mutations rejected');
 async function check(){
  const {chromium}=require('playwright');
  const browser=await chromium.launch();
@@ -149,12 +195,17 @@ async function check(){
    const plans=expectedPlans[lang];
    const warranty=warrantyContracts[lang], warrantyDoc=warranty.href.split('#')[0];
    const sla=slaContracts[lang], slaDoc=sla.href.split('#')[0], slaVisits=[];
+   const dispatch=dispatchContracts[lang], dispatchDoc=dispatch.href.split('#')[0], dispatchVisits=[];
    const page=await browser.newPage({viewport:{width,height:768}});
    await page.route('**/*',r=>{
     const u=r.request().url();
     if(u.startsWith(base)){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
+    }
+    if(u===dispatchDoc&&r.request().method()==='GET'){
+     dispatchVisits.push(['GET',u]);
+     return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u+'"></head><main><h2 id="dispatch-example" tabindex="-1">Fictional qualification and availability fixture</h2><p>Proximity is not qualification; no booking or dispatch.</p><a id="replacement-visit-link" href="'+url+'#visit-checklist" hreflang="'+lang+'">Review replacement visit checklist</a></main></html>'});
     }
     if(u===slaDoc&&r.request().method()==='GET'){
      slaVisits.push(['GET',u]);
@@ -188,8 +239,14 @@ async function check(){
    assert.equal(await parts.innerText(),partsContracts[lang].label);
    assert.equal(await page.locator('.net .card').nth(3).locator('p').innerText(),partsContracts[lang].description);
    assert.equal(await page.locator('.net .card').nth(3).locator('a').getAttribute('id'),'spare-verification-link');
-   assert.equal(await page.locator('.net a[href="https://ziontechgroup.com/zion-ai-field-dispatch/"]').count(),1);
-   assert.equal(await page.locator('.net a[href*="smart-dispatch-optimizer"]').count(),0);
+   assert.equal(await page.locator('.net a[href="https://ziontechgroup.com/zion-ai-field-dispatch/"]').count(),0);
+   assert.equal(await page.locator('.net a[href*="smart-dispatch-optimizer"]').count(),1);
+   const dispatchLink=page.locator('#dispatch-guide-link');
+   assert.equal(await dispatchLink.getAttribute('href'),dispatch.href);
+   assert.equal(await dispatchLink.getAttribute('hreflang'),lang);
+   assert.equal(await dispatchLink.innerText(),dispatch.label);
+   assert.equal(await page.locator('.net .card').nth(1).locator('p').innerText(),dispatch.description);
+   assert.equal(await page.locator('.net .card').nth(1).locator('a').getAttribute('id'),'dispatch-guide-link');
    const labels=await page.locator('.checklist label').allTextContents();
    assert.deepEqual(labels,Array.from({length:8},(_,i)=>l.copy['c'+(i+1)]));
    assert.deepEqual(await page.locator('fieldset legend').allTextContents(),[l.copy.group1,l.copy.group2,l.copy.group3]);
@@ -304,7 +361,7 @@ async function check(){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator('input:focus').evaluate(e=>[...document.querySelectorAll('input')].indexOf(e)),i);
    }
-   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/','https://ziontechgroup.com/zion-ai-field-dispatch/',sla.href];
+   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/',dispatch.href,sla.href];
    for(const target of priorLinks){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('href'),target);
@@ -339,6 +396,23 @@ async function check(){
    assert.equal(await page.locator('input:checked').count(),0);
    assert.equal(await page.locator('.net .card').count(),6);
    console.log(lang+' '+width+'px: native SLA workload keyboard/Back, blank result and eight untouched checks');
+   await page.locator('.net .card').first().locator('a').press('Tab');
+   assert.equal(await page.locator('#dispatch-guide-link:focus').count(),1);
+   assert.equal(await dispatchLink.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+   await Promise.all([page.waitForURL(dispatch.href),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='dispatch-example');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),dispatchDoc);
+   assert.equal(await page.locator('form,input,button,select,textarea,script').count(),0);
+   assert.equal(await page.locator('#replacement-visit-link').getAttribute('href'),url+'#visit-checklist');
+   assert.equal(await page.locator('#replacement-visit-link').getAttribute('hreflang'),lang);
+   assert.deepEqual(dispatchVisits,[['GET',dispatchDoc]]);
+   await page.goBack();
+   assert.equal(page.url(),url+'#visit-checklist');
+   assert.deepEqual(await page.locator('.checklist label').allTextContents(),labels);
+   assert.equal(await page.locator('input:checked').count(),0);
+   assert.equal(await page.locator('.net .card').count(),6);
+   console.log(lang+' '+width+'px: native dispatch qualification guide and reciprocal link, eight untouched checks');
    console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links, focused local report example and 3 Discovery CTAs OK');
    await page.close();
   }
