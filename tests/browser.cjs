@@ -86,6 +86,52 @@ const unsupportedClaim=files['index.html'].replace(partsContracts.en.description
 assert.notEqual(unsupportedClaim,files['index.html']);
 assert.throws(()=>checkPartsStatic({...files,'index.html':unsupportedClaim}));
 console.log('Two negative parts-link/capability mutations rejected');
+const slaContracts={
+  "en": {
+    "href": "https://ziontechgroup.com/sla-risk-forecaster/#workload-calculator",
+    "label": "SLA Risk Forecaster: illustrative workload check",
+    "description": "Compare estimated ticket hours with one eight-hour shift per technician. A local planning heuristic, not live monitoring, an alert or a credit calculation."
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/sla-risk-forecaster/index-pt-br.html#workload-calculator",
+    "label": "Indicador de risco de SLA: verificação ilustrativa de carga de trabalho",
+    "description": "Compare as horas estimadas dos chamados com um turno de oito horas por técnico. É uma estimativa local de planejamento, não monitoramento em tempo real, alerta nem cálculo de créditos."
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/sla-risk-forecaster/index-es.html#workload-calculator",
+    "label": "Indicador de riesgo de SLA: comprobación ilustrativa de la carga de trabajo",
+    "description": "Compare las horas estimadas de las incidencias con un turno de ocho horas por técnico. Es una heurística local de planificación, no monitorización en tiempo real, alerta ni cálculo de créditos."
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/sla-risk-forecaster/index-fr.html#workload-calculator",
+    "label": "Indicateur de risque SLA : estimation illustrative de la charge de travail",
+    "description": "Comparez les heures estimées pour les tickets à une journée de huit heures par technicien. Il s’agit d’une aide locale à la planification, et non d’un suivi en temps réel, d’une alerte ou d’un calcul d’avoirs."
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/sla-risk-forecaster/index-de.html#workload-calculator",
+    "label": "SLA-Risikoindikator: beispielhafter Auslastungscheck",
+    "description": "Vergleichen Sie die geschätzten Ticketstunden mit einer Acht-Stunden-Schicht je Fachkraft. Dies ist eine lokale Planungshilfe, keine Live-Überwachung, Warnung oder Gutschriftberechnung."
+  }
+};
+function checkSlaStatic(pages=files){
+ for(const [lang,l] of Object.entries(data)){
+  const html=pages[suffix(l)||'index.html'], v=slaContracts[lang];
+  const net=html.match(/<section class="net"[\s\S]*?<\/section>/)[0];
+  const cards=[...net.matchAll(/<div class="card">[\s\S]*?<\/div>/g)].map(x=>x[0]);
+  assert.equal(cards.length,6,lang);
+  assert.equal(cards[2],'<div class="card"><h3><a id="sla-workload-link" href="'+v.href+'" hreflang="'+lang+'">'+v.label+'</a></h3><p>'+v.description+'</p></div>',lang);
+  assert.equal((html.match(/\bid="sla-workload-link"/g)||[]).length,1,lang);
+  assert.ok(!net.includes('zion-ai-sla-breach-sentinel'),lang);
+ }
+}
+checkSlaStatic();
+const wrongSla=files['index-fr.html'].replace(slaContracts.fr.href,slaContracts.en.href);
+assert.notEqual(wrongSla,files['index-fr.html']);
+assert.throws(()=>checkSlaStatic({...files,'index-fr.html':wrongSla}));
+const oldSlaClaim=files['index.html'].replace(slaContracts.en.description,'SLA monitoring, breach early-warning and credit calculation.');
+assert.notEqual(oldSlaClaim,files['index.html']);
+assert.throws(()=>checkSlaStatic({...files,'index.html':oldSlaClaim}));
+console.log('Five native SLA workload cards, stale URL and claim mutations rejected');
 async function check(){
  const {chromium}=require('playwright');
  const browser=await chromium.launch();
@@ -102,12 +148,17 @@ async function check(){
    const url=base+suffix(l);
    const plans=expectedPlans[lang];
    const warranty=warrantyContracts[lang], warrantyDoc=warranty.href.split('#')[0];
+   const sla=slaContracts[lang], slaDoc=sla.href.split('#')[0], slaVisits=[];
    const page=await browser.newPage({viewport:{width,height:768}});
    await page.route('**/*',r=>{
     const u=r.request().url();
     if(u.startsWith(base)){
      const file=files[u.slice(base.length)||'index.html'];
      if(file)return r.fulfill({contentType:'text/html; charset=utf-8',body:file});
+    }
+    if(u===slaDoc&&r.request().method()==='GET'){
+     slaVisits.push(['GET',u]);
+     return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u+'"></head><main><h2 id="workload-calculator" tabindex="-1">Illustrative workload fixture</h2><input id="o" type="number" value="45"><input id="t" type="number" value="6"><input id="r" type="number" value="5"><button id="forecast" type="button">Forecast</button><div id="out" role="status"></div></main></html>'});
     }
     if(u===partsURL(l).split('#')[0])return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+u+'"></head><main id="guide" tabindex="-1"><h1>Read-only spare verification fixture</h1></main></html>'});
     if(u===warrantyDoc)return r.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+warrantyDoc+'"></head><main><h2 id="warranty-example" tabindex="-1">Warranty evidence fixture</h2></main></html>'});
@@ -123,14 +174,13 @@ async function check(){
    assert.equal(await page.locator('meta[name=description]').getAttribute('content'),l.copy.intro);
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
-   const overviewPrefix=lang==='en'?'':l.directory+'/';
-   for(const [slug,label] of [['zion-ai-sla-breach-sentinel',l.overviews.sla]]){
-    const target='https://ziontechgroup.com/'+overviewPrefix+slug+'/';
-    const a=page.locator('.net a[href="'+target+'"]');
-    assert.equal(await a.count(),1);
-    assert.equal(await a.innerText(),label);
-    assert.equal(await a.getAttribute('hreflang'),lang==='en'?null:lang);
-   }
+   const slaLink=page.locator('#sla-workload-link');
+   assert.equal(await slaLink.count(),1);
+   assert.equal(await slaLink.getAttribute('href'),sla.href);
+   assert.equal(await slaLink.getAttribute('hreflang'),lang);
+   assert.equal(await slaLink.innerText(),sla.label);
+   assert.equal(await page.locator('.net .card').nth(2).locator('p').innerText(),sla.description);
+   assert.equal(await page.locator('.net .card').nth(2).locator('a').getAttribute('id'),'sla-workload-link');
    const parts=page.locator('#spare-verification-link');
    assert.equal(await parts.count(),1);
    assert.equal(await parts.getAttribute('href'),partsURL(l));
@@ -254,7 +304,7 @@ async function check(){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator('input:focus').evaluate(e=>[...document.querySelectorAll('input')].indexOf(e)),i);
    }
-   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/','https://ziontechgroup.com/zion-ai-field-dispatch/','https://ziontechgroup.com/'+overviewPrefix+'zion-ai-sla-breach-sentinel/'];
+   const priorLinks=[guide,directory,evidence,report,serial,warranty.href,'https://ziontechgroup.com/','https://ziontechgroup.com/zion-ai-field-dispatch/',sla.href];
    for(const target of priorLinks){
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('href'),target);
@@ -272,6 +322,23 @@ async function check(){
    assert.deepEqual(await page.locator('.checklist label').allTextContents(),labels);
    assert.equal(await page.locator('input:checked').count(),0);
    console.log(lang+' '+width+'px: native spare verification keyboard and Back, eight untouched checks');
+   await page.locator('.net .card').nth(1).locator('a').press('Tab');
+   assert.equal(await page.locator('#sla-workload-link:focus').count(),1);
+   assert.equal(await slaLink.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+   await Promise.all([page.waitForURL(sla.href),page.keyboard.press('Enter')]);
+   await page.waitForFunction(()=>document.activeElement?.id==='workload-calculator');
+   assert.equal(await page.locator('html').getAttribute('lang'),lang);
+   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),slaDoc);
+   assert.deepEqual(await Promise.all(['o','t','r'].map(id=>page.locator('#'+id).inputValue())),['45','6','5']);
+   assert.equal(await page.locator('#out').innerText(),'');
+   assert.equal(await page.locator('form').count(),0);
+   assert.deepEqual(slaVisits,[['GET',slaDoc]]);
+   await page.goBack();
+   assert.equal(page.url(),url+'#visit-checklist');
+   assert.deepEqual(await page.locator('.checklist label').allTextContents(),labels);
+   assert.equal(await page.locator('input:checked').count(),0);
+   assert.equal(await page.locator('.net .card').count(),6);
+   console.log(lang+' '+width+'px: native SLA workload keyboard/Back, blank result and eight untouched checks');
    console.log(lang+' '+width+'px: 8 native toggles, preserved CTAs, print view, field links, focused local report example and 3 Discovery CTAs OK');
    await page.close();
   }
