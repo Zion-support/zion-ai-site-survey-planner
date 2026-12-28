@@ -13,7 +13,7 @@
       "checkIntro": "For a failed drive, a courier’s estimated arrival is only the first milestone. Ask the receiving contact to verify the part before agreeing on a service window. Tick each item when its evidence is in the ticket. Print the page to keep a working copy.",
       "group1": "Part and access",
       "c1": "The receiving contact has confirmed delivery and matched the part number to the work order.",
-      "c2": "The site contact has confirmed access, the visit window and its time zone.",
+      "c2": "The authorized site contact has confirmed access to the specific rack or equipment, any required escort, the visit window and its time zone in writing.",
       "c3": "The engineer and remote support team have the affected asset, slot identifier and approved scope.",
       "group2": "Authorization before dispatch",
       "c4": "The client has accepted the scope and price in writing.",
@@ -38,7 +38,9 @@
       "discoveryFull": "Free Online Discovery",
       "card6": "Answer a free online questionnaire to get recommendations for your field operations and request a copy by email.",
       "privacy": "Privacy",
-      "hosting": "Built on GitHub Pages"
+      "hosting": "Built on GitHub Pages",
+      "rackNote": "Fictional example: remote support confirms the server responds and building entry is confirmed, but access to the specific rack is not authorized. Leave the access check unchecked; record the owner and next update time. Marking a box does not authorize a visit or replace written client acceptance, the matching purchase order or Zion’s separate release.",
+      "rackExample": "Fictional rack access evidence: distinguish building entry from rack authorization"
     },
     "overviews": {
       "sla": "SLA Risk Forecaster: illustrative workload check",
@@ -60,7 +62,7 @@
       "checkIntro": "Quando um disco falha, a previsão de entrega da transportadora é só o primeiro marco. Peça ao contato que recebe a peça para conferi-la antes de combinar a janela de atendimento. Marque cada item quando sua evidência estiver no chamado. Imprima a página para guardar uma cópia de trabalho.",
       "group1": "Peça e acesso",
       "c1": "O contato de recebimento confirmou a entrega e conferiu o número da peça com a ordem de serviço.",
-      "c2": "O contato no local confirmou o acesso, a janela da visita e o fuso horário.",
+      "c2": "O contato autorizado do local confirmou por escrito o acesso ao rack ou equipamento específico, eventual acompanhante, a janela da visita e o fuso horário.",
       "c3": "O técnico e a equipe de suporte remoto têm a identificação do equipamento afetado, do slot e do escopo aprovado.",
       "group2": "Autorização antes da mobilização",
       "c4": "O cliente aceitou por escrito o escopo e o preço.",
@@ -85,7 +87,9 @@
       "discoveryFull": "Discovery online gratuito",
       "card6": "Responda ao questionário online gratuito para receber recomendações de operação de campo e solicitar uma cópia por e-mail.",
       "privacy": "Privacidade",
-      "hosting": "Hospedado no GitHub Pages"
+      "hosting": "Hospedado no GitHub Pages",
+      "rackNote": "Exemplo fictício: o suporte remoto confirma que o servidor responde e a entrada no prédio está confirmada, mas o acesso ao rack específico não foi autorizado. Deixe o item de acesso desmarcado; registre o responsável e o horário da próxima atualização. Marcar uma caixa não autoriza a visita nem substitui o aceite escrito do cliente, o pedido de compra correspondente ou a liberação separada da Zion.",
+      "rackExample": "Exemplo fictício: diferencie a entrada no prédio da autorização para o rack"
     },
     "overviews": {
       "sla": "Indicador de risco de SLA: verificação ilustrativa de carga de trabalho",
@@ -107,7 +111,7 @@
       "checkIntro": "Si falla un disco, la fecha estimada del transportista es solo el primer hito. Pide al contacto de recepción que compruebe la pieza antes de acordar la ventana de servicio. Marca cada punto cuando su evidencia esté en el ticket. Imprime la página para conservar una copia de trabajo.",
       "group1": "Pieza y acceso",
       "c1": "El contacto de recepción confirmó la entrega y cotejó el número de pieza con la orden de trabajo.",
-      "c2": "El contacto del sitio confirmó el acceso, la ventana de visita y su zona horaria.",
+      "c2": "El contacto autorizado del sitio confirmó por escrito el acceso al rack o equipo específico, el acompañamiento necesario, la ventana de visita y su zona horaria.",
       "c3": "El técnico y el equipo de soporte remoto tienen el identificador del equipo afectado, el de la ranura y el alcance aprobado.",
       "group2": "Autorización antes de movilizar",
       "c4": "El cliente aceptó por escrito el alcance y el precio.",
@@ -132,7 +136,9 @@
       "discoveryFull": "Discovery online gratuito",
       "card6": "Responde el cuestionario online gratuito para recibir recomendaciones de campo y solicitar una copia por correo.",
       "privacy": "Privacidad",
-      "hosting": "Alojado en GitHub Pages"
+      "hosting": "Alojado en GitHub Pages",
+      "rackNote": "Ejemplo ficticio: el soporte remoto confirma que el servidor responde y la entrada al edificio está confirmada, pero no se ha autorizado el acceso al rack concreto. Deje sin marcar el punto de acceso; anote el responsable y la hora de la próxima actualización. Marcar una casilla no autoriza la visita ni sustituye la aceptación escrita del cliente, la orden de compra correspondiente o la autorización independiente de Zion.",
+      "rackExample": "Ejemplo ficticio: distinga la entrada al edificio de la autorización para el rack"
     },
     "overviews": {
       "sla": "Indicador de riesgo de SLA: comprobación ilustrativa de la carga de trabajo",
@@ -154,7 +160,7 @@
       "checkIntro": "En cas de panne d’un disque, l’arrivée estimée du transporteur n’est qu’un premier jalon. Demandez au contact chargé de réceptionner la pièce de la vérifier avant de convenir du créneau d’intervention. Cochez chaque point lorsque son justificatif figure dans le ticket. Imprimez la page pour conserver une copie de travail.",
       "group1": "Pièce et accès",
       "c1": "Le contact chargé de la réception a confirmé la livraison et vérifié la référence de la pièce par rapport à l’ordre d’intervention.",
-      "c2": "Le contact sur site a confirmé l’accès, le créneau d’intervention et son fuseau horaire.",
+      "c2": "Le contact habilité du site a confirmé par écrit l’accès à la baie ou au matériel concerné, l’éventuel accompagnement, le créneau d’intervention et son fuseau horaire.",
       "c3": "Le technicien et l’assistance à distance disposent des références du matériel concerné, de l’emplacement et du périmètre approuvé.",
       "group2": "Autorisation avant mobilisation",
       "c4": "Le client a accepté le périmètre et le prix par écrit.",
@@ -179,7 +185,9 @@
       "discoveryFull": "Discovery gratuit en ligne",
       "card6": "Répondez au questionnaire en ligne gratuit pour recevoir des recommandations et demander une copie par e-mail.",
       "privacy": "Confidentialité",
-      "hosting": "Hébergé sur GitHub Pages"
+      "hosting": "Hébergé sur GitHub Pages",
+      "rackNote": "Exemple fictif : l’assistance à distance confirme que le serveur répond et l’entrée dans le bâtiment est confirmée, mais l’accès à la baie concernée n’est pas autorisé. Laissez la case d’accès décochée ; consignez le responsable et l’heure de la prochaine mise à jour. Cocher une case ne vaut pas autorisation et ne remplace ni l’accord écrit du client, ni le bon de commande correspondant, ni l’autorisation distincte de Zion.",
+      "rackExample": "Exemple fictif : distinguer l’entrée dans le bâtiment de l’autorisation d’accès à la baie"
     },
     "overviews": {
       "sla": "Indicateur de risque SLA : estimation illustrative de la charge de travail",
@@ -201,7 +209,7 @@
       "checkIntro": "Bei einem ausgefallenen Laufwerk ist die voraussichtliche Ankunft des Transportdienstes nur der erste Meilenstein. Lassen Sie das Teil am Wareneingang prüfen, bevor Sie das Einsatzfenster vereinbaren. Haken Sie jeden Punkt ab, sobald der Nachweis im Ticket steht. Drucken Sie die Seite als Arbeitskopie aus.",
       "group1": "Ersatzteil und Zugang",
       "c1": "Der Wareneingang hat die Lieferung bestätigt und die Teilenummer mit dem Arbeitsauftrag abgeglichen.",
-      "c2": "Die Ansprechperson vor Ort hat den Zugang, das Einsatzfenster und die Zeitzone bestätigt.",
+      "c2": "Die zuständige Ansprechperson am Standort hat den Zugang zum konkreten Rack oder Gerät, eine etwaig erforderliche Begleitung, das Einsatzfenster und dessen Zeitzone schriftlich bestätigt.",
       "c3": "Technik und Fernsupport kennen das betroffene Gerät, den Steckplatz und den genehmigten Umfang.",
       "group2": "Freigabe vor dem Einsatz",
       "c4": "Der Kunde hat Umfang und Preis schriftlich akzeptiert.",
@@ -226,7 +234,9 @@
       "discoveryFull": "Kostenloses Online-Discovery",
       "card6": "Beantworten Sie den kostenlosen Online-Fragebogen für Empfehlungen zum Außendienst und fordern Sie bei Bedarf eine Kopie per E-Mail an.",
       "privacy": "Datenschutz",
-      "hosting": "Gehostet auf GitHub Pages"
+      "hosting": "Gehostet auf GitHub Pages",
+      "rackNote": "Fiktives Beispiel: Der Fernsupport bestätigt, dass der Server antwortet, und der Gebäudezutritt ist bestätigt, der Zugang zum konkreten Rack ist jedoch nicht freigegeben. Lassen Sie das Zugangsfeld unmarkiert; halten Sie die zuständige Person und den Zeitpunkt der nächsten Rückmeldung fest. Das Ankreuzen ist keine Genehmigung und ersetzt weder die schriftliche Zustimmung des Kunden noch die zugehörige Bestellung oder die separate Freigabe durch Zion.",
+      "rackExample": "Fiktives Beispiel: Gebäudezutritt und Rackfreigabe unterscheiden"
     },
     "overviews": {
       "sla": "SLA-Risikoindikator: beispielhafter Auslastungscheck",
